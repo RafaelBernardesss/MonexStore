@@ -1,0 +1,35 @@
+<!-- Modelos dos cartões do catálogo. Os tokens {{chave}} são preenchidos por js/catalog.js
+     (o valor é sempre escapado). -->
+
+<template id="tpl-app-card">
+  <a class="app-card" href="#/details/app/{{id}}" aria-label="{{name}}, aplicativo Android">
+    <img class="app-card__icon" src="{{icon}}" alt="" width="64" height="64" loading="lazy" decoding="async">
+    <div class="app-card__body">
+      <h3 class="app-card__name">{{name}}</h3>
+      <p class="app-card__desc">{{description}}</p>
+      <div class="app-card__meta">
+        <span class="badge badge--android">Android</span>
+        <span>{{category}}</span>
+        <span>v{{version}}</span>
+        <span>{{size}}</span>
+      </div>
+    </div>
+  </a>
+</template>
+
+<template id="tpl-site-card">
+  <a class="site-card" href="#/details/site/{{id}}" aria-label="{{name}}, site para iPhone">
+    <img class="site-card__cover" src="{{cover}}" alt="" width="640" height="360" loading="lazy" decoding="async">
+    <div class="site-card__body">
+      <img class="site-card__icon" src="{{icon}}" alt="" width="44" height="44" loading="lazy" decoding="async">
+      <div class="site-card__text">
+        <h3 class="site-card__name">{{name}}</h3>
+        <p class="site-card__desc">{{description}}</p>
+        <div class="site-card__meta">
+          <span class="badge badge--iphone">Compatível com iPhone</span>
+          <span>{{category}}</span>
+        </div>
+      </div>
+    </div>
+  </a>
+</template>

@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Monex — responsividade (mobile primeiro)
+   Base = celular. Aqui ficam os ajustes para telas maiores e orientações.
+   ========================================================================== */
+
+/* ---- Celular ---- */
+@media (max-width: 767px) {
+  .view { padding-bottom: calc(var(--bottom-h) + var(--sab) + 24px); }
+  .site-footer { padding-bottom: calc(var(--bottom-h) + var(--sab) + 24px); }
+}
+@media (max-width: 479px) {
+  .brand__word { display: none; }
+  .details__hero { grid-template-columns: 84px 1fr; gap: 14px; }
+  .details__icon { width: 84px; height: 84px; border-radius: 21px; }
+  .field-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 359px) {
+  :root { --gutter: 12px; }
+  .stats strong { font-size: .9rem; }
+  .shots img { height: 280px; }
+}
+
+/* ---- Celular pequeno (a partir de 480px) ---- */
+@media (min-width: 480px) {
+  :root { --gutter: 20px; }
+  .details__actions { display: flex; }
+}
+
+/* ---- Tablet (768px+) ---- */
+@media (min-width: 768px) {
+  :root { --gutter: 28px; --header-h: 72px; }
+  .bottom-nav { display: none; }
+  .toast-root { bottom: 28px; }
+  .main-nav { display: flex; }
+  .site-header__inner { grid-template-columns: auto auto minmax(220px, 1fr) auto; gap: 18px; }
+  .search { max-width: 420px; margin-left: auto; }
+  .hero { padding: 64px 0 28px; }
+  .hero--compact { padding: 48px 0 16px; }
+  .grid--apps, .grid--sites { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .chips--scroll { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; }
+  .install { padding: 36px; }
+  .steps { grid-template-columns: repeat(2, 1fr); gap: 20px 28px; }
+  .details { padding-block: 24px 40px; }
+  .details__hero { grid-template-columns: 128px 1fr; gap: 24px; }
+  .details__icon { width: 128px; height: 128px; border-radius: 32px; }
+  .shots { margin-inline: 0; padding-inline: 0; }
+  .shots img { height: 420px; }
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+  .admin__head { grid-template-columns: 1fr auto; align-items: end; }
+  .row { grid-template-columns: 56px 1fr auto auto; }
+  .row__actions { grid-column: auto; flex-wrap: nowrap; }
+  .row__thumb--cover + .row__main { min-width: 0; }
+  .modal { align-items: center; padding: 24px; }
+  .modal__sheet { max-width: 600px; border-bottom: 1px solid var(--line-2); border-radius: 26px; padding: 24px; }
+  .modal--confirm .modal__sheet { max-width: 440px; }
+  .site-footer__inner { grid-template-columns: 1fr auto; align-items: center; }
+  .site-footer__copy { grid-column: 1 / -1; }
+  .form__actions .btn { flex: 0 0 auto; }
+}
+
+/* ---- Notebook (1024px+) ---- */
+@media (min-width: 1024px) {
+  :root { --gutter: 32px; }
+  .grid--apps { grid-template-columns: repeat(3, 1fr); }
+  .grid--sites { grid-template-columns: repeat(3, 1fr); }
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .install { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; align-items: start; }
+  .install .steps { margin-top: 0; grid-template-columns: repeat(2, 1fr); }
+  .install__note, .install__actions { grid-column: 1 / -1; }
+}
+
+/* ---- Telas grandes (1280px+) ---- */
+@media (min-width: 1280px) {
+  .grid--sites { grid-template-columns: repeat(4, 1fr); }
+  .hero__title { max-width: 18ch; }
+}
+
+/* ---- Celular deitado (pouca altura) ---- */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --bottom-h: 50px; --header-h: 56px; }
+  .bottom-nav a { flex-direction: row; gap: 8px; min-height: 40px; font-size: 12px; }
+  .hero { padding: 20px 0 12px; }
+  .splash__symbol { transform: scale(.8); }
+  .splash__center { gap: 12px; }
+  .modal__sheet { max-height: 96vh; max-height: 96dvh; }
+}
+@media (orientation: landscape) and (max-width: 767px) {
+  .grid--apps, .grid--sites { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- Instalado como app (standalone) ---- */
+@media (display-mode: standalone) {
+  .site-header { padding-top: max(var(--sat), 8px); }
+  body { overscroll-behavior-y: none; }
+}
+
+/* ---- Movimento reduzido ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "monex",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix API-MONESTORE install && npm --prefix API-MONESTORE run db:init",
+    "start": "npm --prefix API-MONESTORE start",
+    "dev": "npm --prefix API-MONESTORE run dev"
+  }
+}

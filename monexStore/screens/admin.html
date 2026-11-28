@@ -1,0 +1,156 @@
+<section class="container admin">
+  <div class="admin__head">
+    <div>
+      <p class="eyebrow">Painel administrativo</p>
+      <h1 class="admin__title">Gerencie o catálogo</h1>
+    </div>
+    <div class="admin__head-actions">
+      <button type="button" class="btn btn--primary" id="admin-new">+ Novo aplicativo</button>
+      <button type="button" class="btn btn--ghost" id="admin-exit">Sair do painel</button>
+    </div>
+  </div>
+
+  <div class="stats-grid" id="admin-stats"></div>
+
+  <div class="tabs" role="tablist" aria-label="Tipo de conteúdo">
+    <button type="button" class="tab is-active" role="tab" aria-selected="true" data-admin-tab="apps">Aplicativos Android <span class="count" id="count-apps">0</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-admin-tab="sites">Sites para iPhone <span class="count" id="count-sites">0</span></button>
+  </div>
+
+  <div class="admin-list" id="admin-list"></div>
+</section>
+
+<!-- Formulários (modal / bottom sheet no celular) -->
+<div class="modal" id="admin-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__sheet">
+    <div class="modal__head">
+      <h2 id="modal-title">Novo aplicativo</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <!-- CADASTRAR APLICATIVO ANDROID -->
+    <form class="form" id="form-app" novalidate hidden>
+      <div class="field">
+        <label for="app-name">Nome do aplicativo</label>
+        <input id="app-name" name="name" type="text" maxlength="50" placeholder="Ex.: Monex Wallet" autocomplete="off">
+        <p class="field__error" data-error-for="name"></p>
+      </div>
+      <div class="field">
+        <label for="app-description">Descrição</label>
+        <textarea id="app-description" name="description" rows="4" maxlength="1500" placeholder="Conte o que o aplicativo faz."></textarea>
+        <p class="field__error" data-error-for="description"></p>
+      </div>
+      <div class="field">
+        <label for="app-category">Categoria</label>
+        <select id="app-category" name="category" data-categories></select>
+        <p class="field__error" data-error-for="category"></p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="app-version">Versão</label>
+          <input id="app-version" name="version" type="text" inputmode="decimal" placeholder="1.0.0" autocomplete="off">
+          <p class="field__error" data-error-for="version"></p>
+        </div>
+        <div class="field">
+          <label for="app-size">Tamanho</label>
+          <input id="app-size" name="size" type="text" placeholder="24 MB" autocomplete="off">
+          <p class="field__error" data-error-for="size"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="app-icon">Ícone</label>
+        <input id="app-icon" name="icon" type="file" accept="image/*">
+        <div class="previews" data-preview-for="icon"></div>
+        <p class="field__error" data-error-for="icon"></p>
+      </div>
+      <div class="field">
+        <label for="app-shots">Imagens de apresentação (até 8)</label>
+        <input id="app-shots" name="screenshots" type="file" accept="image/*" multiple>
+        <div class="previews" data-preview-for="screenshots"></div>
+        <p class="field__hint">Ao enviar novas imagens, elas substituem as atuais.</p>
+        <p class="field__error" data-error-for="screenshots"></p>
+      </div>
+      <div class="field">
+        <label for="app-apk">Link para download do APK</label>
+        <input id="app-apk" name="apkUrl" type="url" inputmode="url" placeholder="https://..." autocapitalize="off" autocomplete="off">
+        <p class="field__error" data-error-for="apkUrl"></p>
+      </div>
+      <div class="field">
+        <label for="app-status">Status</label>
+        <select id="app-status" name="status">
+          <option value="published">Publicado</option>
+          <option value="draft">Rascunho</option>
+        </select>
+        <p class="field__error" data-error-for="status"></p>
+      </div>
+      <div class="form__actions">
+        <button type="button" class="btn btn--ghost" data-close>Cancelar</button>
+        <button type="submit" class="btn btn--primary" data-submit>Cadastrar aplicativo</button>
+      </div>
+    </form>
+
+    <!-- CADASTRAR SITE PARA IPHONE -->
+    <form class="form" id="form-site" novalidate hidden>
+      <div class="field">
+        <label for="site-name">Nome do site</label>
+        <input id="site-name" name="name" type="text" maxlength="50" placeholder="Ex.: Monex Loja" autocomplete="off">
+        <p class="field__error" data-error-for="name"></p>
+      </div>
+      <div class="field">
+        <label for="site-description">Descrição</label>
+        <textarea id="site-description" name="description" rows="4" maxlength="1500" placeholder="Conte o que o site oferece."></textarea>
+        <p class="field__error" data-error-for="description"></p>
+      </div>
+      <div class="field">
+        <label for="site-category">Categoria</label>
+        <select id="site-category" name="category" data-categories></select>
+        <p class="field__error" data-error-for="category"></p>
+      </div>
+      <div class="field">
+        <label for="site-cover">Imagem de apresentação</label>
+        <input id="site-cover" name="cover" type="file" accept="image/*">
+        <div class="previews" data-preview-for="cover"></div>
+        <p class="field__error" data-error-for="cover"></p>
+      </div>
+      <div class="field">
+        <label for="site-icon">Ícone</label>
+        <input id="site-icon" name="icon" type="file" accept="image/*">
+        <div class="previews" data-preview-for="icon"></div>
+        <p class="field__error" data-error-for="icon"></p>
+      </div>
+      <div class="field">
+        <label for="site-url">Link completo do site</label>
+        <input id="site-url" name="url" type="url" inputmode="url" placeholder="https://meusite.com.br" autocapitalize="off" autocomplete="off">
+        <p class="field__error" data-error-for="url"></p>
+      </div>
+      <div class="field">
+        <label for="site-status">Status</label>
+        <select id="site-status" name="status">
+          <option value="published">Publicado</option>
+          <option value="draft">Rascunho</option>
+        </select>
+        <p class="field__error" data-error-for="status"></p>
+      </div>
+      <div class="form__actions">
+        <button type="button" class="btn btn--ghost" data-close>Cancelar</button>
+        <button type="submit" class="btn btn--primary" data-submit>Cadastrar site</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Confirmação de exclusão -->
+<div class="modal modal--confirm" id="confirm-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__sheet">
+    <h2 id="confirm-title">Excluir cadastro?</h2>
+    <p id="confirm-text" class="muted"></p>
+    <div class="form__actions">
+      <button type="button" class="btn btn--ghost" data-close>Cancelar</button>
+      <button type="button" class="btn btn--danger" id="confirm-ok">Excluir</button>
+    </div>
+  </div>
+</div>

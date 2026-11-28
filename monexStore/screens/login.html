@@ -1,0 +1,25 @@
+<section class="container login">
+  <div class="login__card">
+    <img class="login__logo" src="assets/logo/monex-symbol.svg" alt="" width="56" height="56">
+    <h1 class="login__title">Área administrativa</h1>
+    <p class="muted">Entre para gerenciar aplicativos e sites.</p>
+
+    <form class="form" id="login-form" novalidate>
+      <div class="field">
+        <label for="login-email">E-mail</label>
+        <input id="login-email" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+      </div>
+      <div class="field">
+        <label for="login-password">Senha</label>
+        <div class="password">
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="password__toggle" id="toggle-password" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+        </div>
+      </div>
+      <p class="field__error" id="login-error" role="alert"></p>
+      <button type="submit" class="btn btn--primary btn--lg btn--block" id="login-submit">Entrar</button>
+    </form>
+
+    <a class="back-link" href="#/home">← Voltar à loja</a>
+  </div>
+</section>
