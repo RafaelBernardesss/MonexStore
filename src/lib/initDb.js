@@ -32,8 +32,23 @@ const TABELAS = [
     )`,
 ];
 
-export async function ensureSchema() {
+async function ensureSchema() {
     for (const sql of TABELAS) {
         await prisma.$executeRawUnsafe(sql);
     }
+}
+
+// Roda uma única vez (as próximas chamadas reaproveitam o resultado).
+let pronto;
+export function iniciarBanco() {
+    pronto ??= ensureSchema().catch((err) => {
+        console.error('Não foi possível preparar o banco de dados:', err);
+        throw err;
+    });
+    return pronto;
+}
+
+// Middleware: a API só atende depois que as tabelas existirem.
+export function aguardarBanco(req, res, next) {
+    iniciarBanco().then(() => next(), next);
 }

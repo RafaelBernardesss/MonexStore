@@ -6,6 +6,7 @@ import cors from 'cors';
 import multer from 'multer';
 import { UPLOADS_DIR } from './lib/images.js';
 import { loadSession } from './middlewares/auth.js';
+import { aguardarBanco } from './lib/initDb.js';
 
 //parte para importar as rotas para o servidor poder usar
 import authRoutes from './routes/authRoutes.js';
@@ -46,6 +47,7 @@ app.get('/api', (req, res) => {
     res.json({ mensagem: 'API Rodando!' });
 });
 
+app.use('/api', aguardarBanco);
 app.use('/api', loadSession);
 app.use('/api/auth', authRoutes);
 app.use('/api/applications', applicationRoutes);

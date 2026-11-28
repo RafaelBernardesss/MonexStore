@@ -2,7 +2,7 @@ import './src/lib/env.js';
 import fs from 'fs';
 import app from './src/app.js';
 import { UPLOADS_DIR } from './src/lib/images.js';
-import { ensureSchema } from './src/lib/initDb.js';
+import { iniciarBanco } from './src/lib/initDb.js';
 
 const port = process.env.PORT || 3000;
 
@@ -11,14 +11,15 @@ if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_SENHA) {
     process.exit(1);
 }
 
-// pasta das imagens enviadas + tabelas do banco (criadas só se ainda não existirem)
+// pasta das imagens enviadas
 try {
     fs.mkdirSync(UPLOADS_DIR, { recursive: true });
-    await ensureSchema();
 } catch (err) {
-    console.error('Não foi possível preparar o banco de dados / pasta de uploads:', err);
-    process.exit(1);
+    console.error('Não foi possível criar a pasta de uploads:', err);
 }
+
+// tabelas do banco (criadas só se ainda não existirem); erros já são registrados no log
+iniciarBanco().catch(() => {});
 
 app.listen(port, () => {
     console.log(`Servidor rodando na porta ${port}`);
