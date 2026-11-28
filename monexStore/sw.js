@@ -1,3 +1,6 @@
+/* Monex — Service Worker simples (rede primeiro, cache como reserva).
+ * Permite abrir o shell da loja mesmo sem conexão após a primeira visita.
+ * Ao publicar uma nova versão, altere CACHE para limpar caches antigos. */
 const CACHE = 'monex-shell-v3';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
@@ -26,7 +29,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
-  
+  // API (catálogo, login, Web Clip) e imagens enviadas: sempre da rede, nunca do cache do shell
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/uploads/')) return;
   event.respondWith(
     fetch(req)

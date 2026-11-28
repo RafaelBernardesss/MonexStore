@@ -56,7 +56,7 @@ function showFatal(err) {
         <h3>Não foi possível iniciar a Monex</h3>
         <p>${escapeHTML(err.message || String(err))}</p>
         <p>Abra a Monex pelo servidor, não pelo arquivo <strong>index.html</strong>:<br>
-        rode <code>npm start</code> na pasta <code>API-MONESTORE</code> e acesse <code>http://localhost:3000</code>.</p>
+        rode <code>npm start</code> na pasta do projeto e acesse <code>http://localhost:3000</code>.</p>
       </div>
     </div>`;
 }

@@ -4,7 +4,7 @@
 lido e alterado por quem visita o site. A proteção do painel só existe se o **servidor** conferir quem está
 pedindo em **toda** operação de escrita. A tela de login do front-end é só a porta de entrada visual.
 
-## Status da implementação (API-MONESTORE)
+## Status da implementação (API)
 
 **Já feito:** login por cookie de sessão HttpOnly + SameSite=Strict (Secure em produção) · token CSRF em toda escrita ·
 escrita só para administrador (`401`/`403`) · visitantes só recebem `published` · limite de 5 tentativas de login por IP

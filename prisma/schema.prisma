@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Aplicativo Android (o usuário baixa o APK pelo apkUrl)
+model Application {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  category    String
+  version     String
+  size        String
+  icon        String   @default("")      // nome do arquivo em src/Uploads
+  screenshots String   @default("[]")    // JSON: lista de nomes de arquivo
+  apkUrl      String
+  status      String   @default("published") // published | draft
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Site para iPhone (abre no Safari / vira "app" na tela inicial via Web Clip)
+model Website {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  category    String
+  cover       String   @default("")
+  icon        String   @default("")
+  url         String
+  status      String   @default("published") // published | draft
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

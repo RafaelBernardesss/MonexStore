@@ -1,15 +1,16 @@
 # Monex — front-end
 
 Loja digital com **aplicativos Android** e **sites para iPhone** (web instalável / PWA).
-HTML5, CSS3 e JavaScript puro (módulos ES), sem frameworks. Conectado à API da pasta `../API-MONESTORE`.
+HTML5, CSS3 e JavaScript puro (módulos ES), sem frameworks. Conectado à API que fica na raiz do projeto (`../server.js`, `../src`).
 
 ## Como rodar
 
 O front é entregue pelo servidor da API (mesma origem, sem CORS). Veja o `README.md` da pasta acima:
 
 ```bash
-cd ../API-MONESTORE
-npm install && npx prisma migrate dev --name init
+cd ..
+npm install
+cp .env.example .env
 npm start        # http://localhost:3000
 ```
 

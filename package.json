@@ -1,9 +1,23 @@
 {
-  "name": "monex",
-  "private": true,
+  "name": "api-monestore",
+  "version": "2.0.0",
+  "description": "Monex — loja de aplicativos Android e sites para iPhone (API + front-end no mesmo servidor)",
+  "main": "server.js",
+  "type": "module",
   "scripts": {
-    "setup": "npm --prefix API-MONESTORE install && npm --prefix API-MONESTORE run db:init",
-    "start": "npm --prefix API-MONESTORE start",
-    "dev": "npm --prefix API-MONESTORE run dev"
-  }
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "postinstall": "prisma generate",
+    "prisma:generate": "prisma generate",
+    "prisma:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.7",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "prisma": "^6.19.0"
+  },
+  "license": "ISC"
 }
