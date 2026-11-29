@@ -77,8 +77,6 @@ function filePart(fd, key, value) {
   }
 }
 
-/** Converte o objeto do formulário em multipart. Imagens (dataURL) viram arquivos;
- *  valores vazios são ignorados (o servidor mantém o que já existe). */
 export function toFormData(data) {
   const fd = new FormData();
   for (const [key, value] of Object.entries(data)) {

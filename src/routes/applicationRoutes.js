@@ -5,11 +5,10 @@ import controller from '../controller/applicationController.js';
 
 const router = Router();
 
-// públicas (visitantes só recebem apps publicados)
 router.get('/', controller.list);
 router.get('/:id', controller.get);
+router.get('/:id/download', controller.download); 
 
-// administrador (sessão + token CSRF). requireAdmin vem ANTES do upload.
 router.post('/', requireAdmin, uploadApplication, controller.create);
 router.put('/:id', requireAdmin, uploadApplication, controller.update);
 router.patch('/:id', requireAdmin, controller.setStatus);
