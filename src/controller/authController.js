@@ -22,9 +22,14 @@ function registerFail(ip) {
     else f.count += 1;
 }
 
-const cookieBase = () => ({
+// "Secure" só quando a requisição realmente chegou por HTTPS (req.secure).
+// Antes dependia de NODE_ENV=production: acessando por http://, o navegador
+// descartava o cookie e o painel voltava para a tela de login.
+// Atrás de proxy (Hostinger, Nginx, Cloudflare) defina TRUST_PROXY=1 no .env
+// para que req.secure reflita o HTTPS do proxy.
+const cookieBase = (req) => ({
     sameSite: 'strict',
-    secure: process.env.NODE_ENV === 'production',
+    secure: req.secure,
     path: '/',
     maxAge: SESSION_MAX_MS,
 });
@@ -54,8 +59,8 @@ export function login(req, res) {
     if (req.sessionId) destroySession(req.sessionId); // renova o identificador
 
     const { id, csrf } = createSession(adminEmail);
-    res.cookie(COOKIE_SID, id, { ...cookieBase(), httpOnly: true });
-    res.cookie(COOKIE_CSRF, csrf, { ...cookieBase(), httpOnly: false }); // o front lê e manda em X-CSRF-Token
+    res.cookie(COOKIE_SID, id, { ...cookieBase(req), httpOnly: true });
+    res.cookie(COOKIE_CSRF, csrf, { ...cookieBase(req), httpOnly: false }); // o front lê e manda em X-CSRF-Token
     res.json({ user: { email: adminEmail } });
 }
 

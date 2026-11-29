@@ -1,17 +1,3 @@
-/* ============================================================================
- * authService.js — login do painel administrativo (conectado ao back-end).
- *
- *   POST /api/auth/login   { email, password } -> 200 { user } + cookie de sessão
- *                          (HttpOnly; SameSite=Strict). 401 se inválido, 429 se excesso.
- *   GET  /api/auth/me      -> 200 { user } se a sessão for válida, 401 caso contrário.
- *   POST /api/auth/logout  -> 204 e encerra a sessão no servidor.
- *
- * O navegador nunca guarda token nem senha: a sessão fica num cookie HttpOnly.
- * O servidor da Monex entrega o site e a API juntos, então API_BASE fica vazio
- * (mesma origem). Só preencha se a API ficar em outro domínio (e inclua esse
- * domínio em connect-src no index.html e CORS_ORIGIN no .env da API).
- * ========================================================================== */
-
 import { setAdminMode } from './storageService.js';
 
 export const AUTH_CONFIG = {
@@ -43,8 +29,17 @@ export async function login(email, password) {
   // Mensagem genérica de propósito: não revela se o e-mail existe.
   if (!res.ok) throw authError('INVALID_CREDENTIALS', 'E-mail ou senha incorretos.');
 
-  setAdminMode(true); // só controla a interface; o servidor é quem autoriza de verdade
   const data = await res.json().catch(() => ({}));
+
+  // Confirma que o navegador guardou o cookie de sessão. Se não guardou (ex.: cookie
+  // Secure em site http://), avisa em vez de voltar ao login sem explicação.
+  // checkSession() também liga o modo admin da interface (o servidor é quem autoriza de verdade).
+  if (!(await checkSession())) {
+    throw authError(
+      'SESSION_NOT_STORED',
+      'Login aceito, mas o navegador não guardou a sessão. Acesse o site por HTTPS ou verifique se os cookies estão bloqueados.'
+    );
+  }
   return data.user || { email: mail };
 }
 

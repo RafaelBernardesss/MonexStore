@@ -7,7 +7,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Aplicativo Android (o usuário baixa o APK pelo apkUrl)
 model Application {
   id          String   @id @default(cuid())
   name        String
@@ -23,7 +22,6 @@ model Application {
   updatedAt   DateTime @updatedAt
 }
 
-// Site para iPhone (abre no Safari / vira "app" na tela inicial via Web Clip)
 model Website {
   id          String   @id @default(cuid())
   name        String
