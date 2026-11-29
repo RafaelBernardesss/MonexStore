@@ -21,9 +21,14 @@ export async function apiFetch(path, { method = 'GET', body, headers = {} } = {}
   const isWrite = method !== 'GET' && method !== 'HEAD';
   const isForm = body instanceof FormData;
 
-  const res = await fetch(`${AUTH_CONFIG.API_BASE}${path}`, {
+  // leitura (GET): nunca usa cache do navegador/CDN. O parâmetro _t muda a cada chamada,
+  // então uma resposta antiga (ex.: lista vazia) guardada pela hospedagem não é reaproveitada.
+  const url = isWrite ? path : `${path}${path.includes('?') ? '&' : '?'}_t=${Date.now()}`;
+
+  const res = await fetch(`${AUTH_CONFIG.API_BASE}${url}`, {
     method,
     credentials: 'include',
+    cache: 'no-store',
     headers: {
       Accept: 'application/json',
       // FormData: o navegador define o Content-Type (com o boundary) sozinho
