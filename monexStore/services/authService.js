@@ -37,7 +37,7 @@ export async function login(email, password) {
   if (!(await checkSession())) {
     throw authError(
       'SESSION_NOT_STORED',
-      'Login aceito, mas o navegador não guardou a sessão. Acesse o site por HTTPS ou verifique se os cookies estão bloqueados.'
+      'Login aceito, mas a sessão não foi confirmada. Verifique se os cookies estão bloqueados, acesse por HTTPS e tente de novo.'
     );
   }
   return data.user || { email: mail };

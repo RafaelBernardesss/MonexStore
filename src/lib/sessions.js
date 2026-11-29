@@ -1,41 +1,54 @@
 import crypto from 'crypto';
 
-// Sessões do painel ficam na memória do servidor (um único administrador).
-// Reiniciar o servidor encerra as sessões. Para vários servidores, troque por Redis/banco.
 export const COOKIE_SID = 'monex_sid';
 export const COOKIE_CSRF = 'csrf_token';
-export const SESSION_MAX_MS = 8 * 60 * 60 * 1000;   // 8 h no total
-const IDLE_MAX_MS = 2 * 60 * 60 * 1000;             // 2 h sem uso
+export const SESSION_MAX_MS = 8 * 60 * 60 * 1000; // 8 h no total
 
-const sessions = new Map();
+function secret() {
+    return process.env.SESSION_SECRET
+        || `monex|${process.env.ADMIN_EMAIL ?? ''}|${process.env.ADMIN_SENHA ?? ''}`;
+}
+
+const b64 = (buf) => Buffer.from(buf).toString('base64url');
+const sign = (data) => crypto.createHmac('sha256', secret()).update(data).digest('base64url');
+
+// Token CSRF derivado do próprio token da sessão (não precisa ser guardado).
+const csrfFor = (token) => crypto.createHmac('sha256', secret()).update(`csrf.${token}`).digest('hex').slice(0, 48);
+
+// Sessões encerradas no logout (melhor esforço; some ao reiniciar, mas o token expira em 8 h).
+const revoked = new Map(); // token -> expira em (ms)
 
 export function createSession(email) {
-    const id = crypto.randomBytes(32).toString('hex');
-    const csrf = crypto.randomBytes(24).toString('hex');
-    const now = Date.now();
-    sessions.set(id, { email, csrf, createdAt: now, lastSeen: now });
-    return { id, csrf };
+    const payload = b64(JSON.stringify({ e: email, iat: Date.now(), n: crypto.randomBytes(8).toString('hex') }));
+    const token = `${payload}.${sign(payload)}`;
+    return { id: token, csrf: csrfFor(token) };
 }
 
-export function getSession(id) {
-    if (!id) return null;
-    const s = sessions.get(id);
-    if (!s) return null;
-    const now = Date.now();
-    if (now - s.createdAt > SESSION_MAX_MS || now - s.lastSeen > IDLE_MAX_MS) {
-        sessions.delete(id);
-        return null;
-    }
-    s.lastSeen = now;
-    return s;
+export function getSession(token) {
+    if (!token || typeof token !== 'string') return null;
+    const [payload, sig, extra] = token.split('.');
+    if (!payload || !sig || extra !== undefined) return null;
+
+    const expected = sign(payload);
+    const a = Buffer.from(sig);
+    const b = Buffer.from(expected);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+
+    let data;
+    try { data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')); } catch { return null; }
+    if (!data || typeof data.iat !== 'number' || Date.now() - data.iat > SESSION_MAX_MS) return null;
+    if (revoked.has(token)) return null;
+
+    return { email: data.e, csrf: csrfFor(token), createdAt: data.iat };
 }
 
-export function destroySession(id) {
-    sessions.delete(id);
+export function destroySession(token) {
+    if (token) revoked.set(token, Date.now() + SESSION_MAX_MS);
 }
 
 setInterval(() => {
-    for (const id of [...sessions.keys()]) getSession(id);
+    const now = Date.now();
+    for (const [t, exp] of revoked) if (exp < now) revoked.delete(t);
 }, 10 * 60 * 1000).unref();
 
 export function parseCookies(header = '') {
