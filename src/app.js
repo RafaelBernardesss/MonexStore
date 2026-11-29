@@ -58,6 +58,13 @@ app.get('/api', (req, res) => {
 
 app.use('/api', aguardarBanco);
 app.use('/api', loadSession);
+
+// a API nunca deve ser guardada em cache (navegador, CDN ou proxy da hospedagem):
+// uma lista vazia em cache faria os apps publicados não aparecerem para os visitantes
+app.use('/api', (req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+});
 app.use('/api/auth', authRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/websites', websiteRoutes);

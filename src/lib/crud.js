@@ -46,6 +46,7 @@ export function makeCrud({ model, textFields, validate, singleImages = [], multi
             else if (STATUSES.includes(req.query.status)) where.status = req.query.status;
 
             const rows = await db().findMany({ where, orderBy: { createdAt: 'desc' } });
+            console.log(`[${model}] listagem admin=${isAdmin(req)} itens=${rows.length}`); // diagnóstico: aparece no log do servidor
             res.json(rows.map(serialize));
         },
 
