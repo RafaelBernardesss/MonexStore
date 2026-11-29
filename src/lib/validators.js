@@ -27,7 +27,8 @@ function base(data, errors) {
     if (!STATUSES.includes(data.status)) errors.status = 'Escolha o status.';
 }
 
-export function validateApplication(data) {
+// ctx.hasApk: já existe um APK (enviado agora ou guardado antes).
+export function validateApplication(data, ctx = {}) {
     const errors = {};
     base(data, errors);
     if (!/^\d+(\.\d+){0,3}([-+][\w.]+)?$/.test((data.version || '').trim())) {
@@ -36,7 +37,7 @@ export function validateApplication(data) {
     if (!/^\d+([.,]\d+)?\s?(KB|MB|GB)$/i.test((data.size || '').trim())) {
         errors.size = 'Use o formato 24 MB (KB, MB ou GB).';
     }
-    if (!isHttpUrl(data.apkUrl)) errors.apkUrl = 'Informe um link completo (https://...).';
+    if (!ctx.hasApk) errors.apk = 'Envie o arquivo APK do aplicativo.';
     return errors;
 }
 

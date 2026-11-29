@@ -48,17 +48,10 @@
         <select id="app-category" name="category" data-categories></select>
         <p class="field__error" data-error-for="category"></p>
       </div>
-      <div class="field-row">
-        <div class="field">
-          <label for="app-version">Versão</label>
-          <input id="app-version" name="version" type="text" inputmode="decimal" placeholder="1.0.0" autocomplete="off">
-          <p class="field__error" data-error-for="version"></p>
-        </div>
-        <div class="field">
-          <label for="app-size">Tamanho</label>
-          <input id="app-size" name="size" type="text" placeholder="24 MB" autocomplete="off">
-          <p class="field__error" data-error-for="size"></p>
-        </div>
+      <div class="field">
+        <label for="app-version">Versão</label>
+        <input id="app-version" name="version" type="text" inputmode="decimal" placeholder="1.0.0" autocomplete="off">
+        <p class="field__error" data-error-for="version"></p>
       </div>
       <div class="field">
         <label for="app-icon">Ícone</label>
@@ -74,9 +67,10 @@
         <p class="field__error" data-error-for="screenshots"></p>
       </div>
       <div class="field">
-        <label for="app-apk">Link para download do APK</label>
-        <input id="app-apk" name="apkUrl" type="url" inputmode="url" placeholder="https://..." autocapitalize="off" autocomplete="off">
-        <p class="field__error" data-error-for="apkUrl"></p>
+        <label for="app-apk">Arquivo do aplicativo (APK)</label>
+        <input id="app-apk" name="apk" type="file" accept=".apk,application/vnd.android.package-archive">
+        <p class="field__hint">O tamanho é calculado automaticamente. Ao enviar um novo arquivo, ele substitui o atual.</p>
+        <p class="field__error" data-error-for="apk"></p>
       </div>
       <div class="field">
         <label for="app-status">Status</label>

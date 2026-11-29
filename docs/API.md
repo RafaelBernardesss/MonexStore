@@ -23,11 +23,12 @@ Administrador (cookie de sessão + cabeçalho `X-CSRF-Token`, que é o valor do 
 
 POST e PUT são `multipart/form-data`:
 
-- Aplicativo: `name, description, category, version, size, apkUrl, status` + arquivos `icon`, `screenshots` (até 8)
-- Site: `name, description, category, url (https), status` + arquivos `icon`, `cover`
+- Aplicativo: `name, description, category, version, status` + arquivos `apk` (obrigatório no cadastro), `icon`, `screenshots` (até 8). O `size` é calculado pelo servidor a partir do APK e `apkUrl` volta como `/uploads/<arquivo>.apk` (cadastros antigos com link externo continuam funcionando).
+- Site (iPhone): `name, description, category, url (https), status` + arquivos `icon`, `cover` — só link, sem arquivo.
 
 Imagens: PNG/JPG/WEBP, até 5 MB cada; o tipo é conferido pelo conteúdo do arquivo.
+APK: até `MAX_APK_MB` (padrão 200 MB); o conteúdo é conferido (ZIP com `AndroidManifest.xml`).
 
 ## .env
 
-`PORT`, `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_SENHA`; opcionais: `NODE_ENV=production`, `TRUST_PROXY=1`, `CORS_ORIGIN`, `FRONT_DIR`, `UPLOADS_DIR`.
+`PORT`, `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_SENHA`; opcionais: `NODE_ENV=production`, `TRUST_PROXY=1`, `SESSION_SECRET`, `MAX_APK_MB`, `CORS_ORIGIN`, `FRONT_DIR`, `UPLOADS_DIR`.

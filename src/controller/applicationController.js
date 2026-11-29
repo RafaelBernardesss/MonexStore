@@ -13,7 +13,8 @@ function serialize(a) {
         size: a.size,
         icon: fileUrl(a.icon),
         screenshots: parseList(a.screenshots).map(fileUrl),
-        apkUrl: a.apkUrl,
+        // arquivo enviado pelo painel (/uploads/xxx.apk); cadastros antigos com link continuam funcionando
+        apkUrl: /^https?:\/\//i.test(a.apkUrl) ? a.apkUrl : fileUrl(a.apkUrl),
         status: a.status,
         createdAt: a.createdAt,
         updatedAt: a.updatedAt,
@@ -22,9 +23,10 @@ function serialize(a) {
 
 export default makeCrud({
     model: 'application',
-    textFields: ['name', 'description', 'category', 'version', 'size', 'apkUrl', 'status'],
+    textFields: ['name', 'description', 'category', 'version', 'size', 'status'], // size é calculado do APK
     validate: validateApplication,
     singleImages: ['icon'],
     multiImages: ['screenshots'],
+    apkColumn: 'apkUrl', // guarda o nome do arquivo .apk enviado
     serialize,
 });

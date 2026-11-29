@@ -13,14 +13,14 @@ import {
   $, $$, escapeHTML, toast, fileToDataURL, placeholderArt, CATEGORIES, hostOf
 } from '../utils/helpers.js';
 import {
-  validateApplication, validateWebsite, validateImageFiles, MAX_SCREENSHOTS
+  validateApplication, validateWebsite, validateImageFiles, validateApkFile, MAX_SCREENSHOTS
 } from '../utils/validation.js';
 
 const CFG = {
   apps: {
     noun: 'aplicativo', newLabel: 'Novo aplicativo', createLabel: 'Cadastrar aplicativo',
     form: '#form-app', validate: validateApplication, kind: 'app',
-    fields: ['name', 'description', 'category', 'version', 'size', 'apkUrl', 'status'],
+    fields: ['name', 'description', 'category', 'version', 'status'],
     svc: { create: createApplication, update: updateApplication, remove: deleteApplication, setStatus: setApplicationStatus }
   },
   sites: {
@@ -291,7 +291,9 @@ async function onSubmit(kind, e) {
   const iconFiles = real('icon');
   const coverFiles = real('cover');
   const shotFiles = real('screenshots');
+  const apkFiles = real('apk');
   const fileErr = {
+    ...(kind === 'apps' ? { apk: validateApkFile(apkFiles, { required: !editing?.apkUrl }) } : {}),
     icon: validateImageFiles(iconFiles, { max: 1 }),
     cover: validateImageFiles(coverFiles, { max: 1 }),
     screenshots: validateImageFiles(shotFiles, { max: MAX_SCREENSHOTS })
@@ -319,6 +321,7 @@ async function onSubmit(kind, e) {
     }
 
     if (kind === 'apps') {
+      if (apkFiles[0]) payload.apk = apkFiles[0]; // o arquivo vai como multipart; o servidor calcula o tamanho
       if (!editing) { payload.icon ??= ''; payload.screenshots ??= []; }
     } else if (!editing) {
       payload.icon ??= ''; payload.cover ??= '';

@@ -1,7 +1,7 @@
 /* Monex — Service Worker simples (rede primeiro, cache como reserva).
  * Permite abrir o shell da loja mesmo sem conexão após a primeira visita.
  * Ao publicar uma nova versão, altere CACHE para limpar caches antigos. */
-const CACHE = 'monex-shell-v3';
+const CACHE = 'monex-shell-v4';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/style.css', 'css/responsive.css', 'css/splash.css',

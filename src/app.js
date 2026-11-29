@@ -7,6 +7,7 @@ import multer from 'multer';
 import { UPLOADS_DIR } from './lib/images.js';
 import { loadSession } from './middlewares/auth.js';
 import { aguardarBanco } from './lib/initDb.js';
+import { MAX_APK_MB } from './middlewares/upload.js';
 
 //parte para importar as rotas para o servidor poder usar
 import authRoutes from './routes/authRoutes.js';
@@ -40,7 +41,15 @@ app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: true, limit: '100kb' }));
 
 // imagens enviadas pelo admin
-app.use('/uploads', express.static(UPLOADS_DIR));
+app.use('/uploads', express.static(UPLOADS_DIR, {
+    setHeaders: (res, filePath) => {
+        // APK: tipo correto e baixado como arquivo (o Android reconhece como instalador)
+        if (filePath.endsWith('.apk')) {
+            res.setHeader('Content-Type', 'application/vnd.android.package-archive');
+            res.setHeader('Content-Disposition', 'attachment');
+        }
+    },
+}));
 
 // ---------- API ----------
 app.get('/api', (req, res) => {
@@ -81,7 +90,7 @@ if (fs.existsSync(path.join(FRONT_DIR, 'index.html'))) {
 app.use((err, req, res, next) => {
     if (err instanceof multer.MulterError) {
         const msg = err.code === 'LIMIT_FILE_SIZE'
-            ? 'Cada imagem pode ter no máximo 5 MB.'
+            ? `O arquivo é grande demais (o APK pode ter no máximo ${MAX_APK_MB} MB).`
             : `Erro no upload: ${err.message}`;
         return res.status(400).json({ erro: msg });
     }

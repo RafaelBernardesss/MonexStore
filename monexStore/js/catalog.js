@@ -265,11 +265,16 @@ function draftBanner(item) {
     : '';
 }
 
+/** O APK enviado pelo painel vem como caminho do próprio site (/uploads/xxx.apk). */
+function apkHref(u) {
+  try { return u ? safeUrl(new URL(u, location.origin).href) : '#'; } catch { return '#'; }
+}
+
 function appDetailsHTML(a) {
   const icon = a.icon || placeholderArt(a.name, 'icon');
   const shots = (a.screenshots || []).map((src, i) =>
     `<img src="${escapeHTML(src)}" alt="Captura de tela ${i + 1} de ${escapeHTML(a.name)}" loading="lazy" decoding="async">`).join('');
-  const href = safeUrl(a.apkUrl);
+  const href = apkHref(a.apkUrl);
   return `
     <a class="back-link" href="#/apps">← Aplicativos Android</a>
     ${draftBanner(a)}

@@ -31,10 +31,7 @@ export function validateApplication(data) {
   if (!/^\d+(\.\d+){0,3}([-+][\w.]+)?$/.test((data.version || '').trim())) {
     errors.version = 'Use o formato 1.0 ou 1.2.3.';
   }
-  if (!/^\d+([.,]\d+)?\s?(KB|MB|GB)$/i.test((data.size || '').trim())) {
-    errors.size = 'Use o formato 24 MB (KB, MB ou GB).';
-  }
-  if (!isHttpUrl(data.apkUrl)) errors.apkUrl = 'Informe um link completo (https://...).';
+  // tamanho e arquivo APK: o tamanho é calculado pelo servidor; o APK é conferido em validateApkFile
   return { valid: Object.keys(errors).length === 0, errors };
 }
 
@@ -44,6 +41,15 @@ export function validateWebsite(data) {
   if (!isHttpUrl(data.url)) errors.url = 'Informe o link completo do site (https://...).';
   else if (!/^https:\/\//i.test(data.url.trim())) errors.url = 'Use https:// — o Safari do iPhone exige conexão segura.';
   return { valid: Object.keys(errors).length === 0, errors };
+}
+
+/** Arquivo APK. `required`: obrigatório (novo cadastro ou app que ainda não tem APK).
+ *  O servidor confere o conteúdo e o limite de tamanho de verdade. */
+export function validateApkFile(files, { required = false } = {}) {
+  if (!files.length) return required ? 'Envie o arquivo APK do aplicativo.' : '';
+  if (files.length > 1) return 'Envie apenas um arquivo APK.';
+  if (!/\.apk$/i.test(files[0].name)) return `"${files[0].name}" não é um arquivo .apk.`;
+  return '';
 }
 
 /** Retorna mensagem de erro ou '' se os arquivos forem válidos. */
